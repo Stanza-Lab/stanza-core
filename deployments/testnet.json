@@ -1,0 +1,17 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "contractId": "CCU46KKVJ5DS4V4XUEMZBY4S2W5YUTMIE7JIUAQ3DJGMYRYIII6C35VM",
+  "wasm": "contracts/stanza/target/wasm32v1-none/release/stanza_subscriptions.wasm",
+  "wasmSha256": "2ed00ebcb0fc8e89c9dcaa4d30ba0338c1b292bb0730ba1b32d1337a20a11ede",
+  "deployer": "GDGAHMPRNGREQ72RDWJB6JWKR2VMIH73AURSDGCLWIPRL3T6Y52LLG62",
+  "demoMerchant": "GDEUR25LEQXC4S55F36F2OWP6DHSLJT2KQXI2U6U72GCKKW5NN657VOG",
+  "demoSubscriber": "GDO4BYKZKRL4NDQTR3DFPHLLY3G42OJBHFIOPGRRMHMWJCB4B4B34GC7",
+  "demoPlanId": 0,
+  "demoSubscriptionId": 0,
+  "deployedAt": "2026-12-30T11:18:39.367Z",
+  "explorer": "https://stellar.expert/explorer/testnet/contract/CCU46KKVJ5DS4V4XUEMZBY4S2W5YUTMIE7JIUAQ3DJGMYRYIII6C35VM",
+  "deployTransaction": "e00397d2b8ea9fcc5048e4369b46a60e56d4da88024479f29a53efceb6f278ca",
+  "uploadTransaction": "918348e157f82295f9ebd9ab2e9313efa67f4a1305d05e23572e1dd6b8f76fa7"
+}

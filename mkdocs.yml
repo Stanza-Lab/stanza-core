@@ -1,0 +1,24 @@
+site_name: Stanza Core
+site_url: https://streams-hq.github.io/stanza-core/
+repo_url: https://github.com/Streams-Hq/stanza-core
+repo_name: Streams-Hq/stanza-core
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+
+nav:
+  - Home: index.md
+  - Introduction: introduction.md
+  - Protocol: protocol.md
+  - Contract reference: contract-reference.md
+  - Local setup: developers/local-setup.md
+  - Deployment: developers/deployment.md
+  - Contributing: contributing.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Streams-Hq/stanza-core

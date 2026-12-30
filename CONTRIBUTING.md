@@ -1,62 +1,74 @@
-# Contributing
+# Contributing to Stanza Core
 
-Thanks for helping keep Soroban contracts alive. Issues labelled `good first
-issue` are scoped for a first contribution; everything else is fair game once you
-have read `docs/ARCHITECTURE.md`.
+Stanza is in the Stellar Drips Wave program. Contributions are welcome.
+
+## Ways to contribute
+
+- Contract changes in `contracts/stanza`
+- Tests and failure-path coverage
+- Documentation in `docs/`
+- Code review
+- Bug reports and issue triage
+
+## Pick an issue
+
+Look at [Streams-Hq/stanza-core/issues](https://github.com/Streams-Hq/stanza-core/issues).
+Issues carry Wave labels and a complexity label.
 
 ## Setup
 
-Prerequisites:
-
-- Rust stable (the pinned toolchain in `rust-toolchain.toml` applies
-  automatically, including the `wasm32v1-none` target)
-- Node.js 22.6+ (the CLI runs TypeScript directly through Node's type stripping;
-  there is no build step)
-- No Stellar CLI required — `scripts/deploy.ts` uses raw Soroban transactions
-
 ```bash
-git clone https://github.com/Streams-Hq/soroban-sentinel.git
-cd soroban-sentinel
-npm install
-
-make test      # Rust + Node test suites
-make clippy    # lints, warnings are errors
-make fmt       # cargo fmt
-npm run typecheck
-make wasm      # contract artifact
+git clone https://github.com/Streams-Hq/stanza-core.git
+cd stanza-core
+pnpm install
+rustup target add wasm32v1-none
 ```
 
-## Running against testnet
+Install `stellar-cli` 30.1.0 or newer. See
+[docs/developers/local-setup.md](docs/developers/local-setup.md).
 
-```bash
-node packages/cli/src/index.ts doctor
-node packages/cli/src/index.ts scan --contract CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
-```
+## Branches and commits
 
-Read-only commands need no key: on testnet a throwaway account is funded via
-friendbot for RPC simulation. Registry writes need `SENTINEL_SECRET`.
+- Branch from `main`.
+- Use Conventional Commits. Scope with `contract` or `docs`, for example
+  `feat(contract): add plan end date`.
+- Keep one logical change per pull request.
 
-## Ground rules
+## Checks
 
-- One logical change per pull request; keep diffs reviewable.
-- Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `ci:`, `refactor:`).
-- Behaviour changes update `docs/ARCHITECTURE.md` and `docs/CLI.md` in the same
-  PR. Contract ABI changes also update `docs/CONTRACT_SPEC.md`.
-- New contract behaviour needs a test. `cargo test` must stay green, and
-  `clippy -D warnings` is enforced in CI.
-- Never commit secrets. `SENTINEL_SECRET` belongs in your environment or an
-  untracked `.env`, never in `deployments.json`.
-
-## Labels
-
-| Label | Meaning |
+| Check | Command |
 | --- | --- |
-| `good first issue` | Small, well-scoped, no prior context needed |
-| `complexity: low/mid/high` | Rough effort, not difficulty of the idea |
-| `type: bug/test/docs/ci/feat` | Area of change |
+| Contract tests | `pnpm contract:test` |
+| Formatting | `cargo fmt --manifest-path contracts/stanza/Cargo.toml --check` |
+| Wasm build | `pnpm contract:build` |
+| Docs build | `pnpm docs:build` |
 
-## Reporting bugs
+All checks must pass before merge. CI runs the contract and docs jobs.
 
-Open an issue with the command you ran, the network, and the output. If the
-output contains a contract id you consider private, redact it. For security
-issues follow `SECURITY.md` instead.
+## Contract rules
+
+- The contract is immutable once deployed. Do not add admin or upgrade paths.
+- Follow checks-effects-interactions.
+- Use checked arithmetic. No floats.
+- Never custody funds. The contract must always have a zero token balance.
+- Add tests for failure paths, not only success paths.
+- On any ABI change (error codes, event names, field names, function
+  signatures), update `docs/contract-reference.md` and note it in the pull
+  request so the matching `stanza-app` change can be opened.
+
+## Review and merge
+
+- A maintainer reviews each pull request.
+- Merges are squash-only.
+- Delete the branch after merge.
+
+## Security
+
+Do not open a public issue for a vulnerability. Follow
+[SECURITY.md](SECURITY.md).
+
+## App contributions
+
+TypeScript, SDK, indexer, and web app work lives in
+[stanza-app](https://github.com/Streams-Hq/stanza-app). Open those pull
+requests there.

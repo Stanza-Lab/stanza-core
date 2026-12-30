@@ -1,20 +1,35 @@
-# Rust
-target/
-**/*.rs.bk
-test_snapshots/
-
-# Node
+# Dependencies
 node_modules/
-npm-debug.log*
-scan.json
+.pnpm-store/
+package-lock.json
+yarn.lock
 
-# Local secrets and overrides
+# Rust / Soroban build artifacts
+contracts/**/target/
+*.wasm
+Cargo.lock.bak
+
+# Documentation build output
+site/
+.venv/
+venv/
+__pycache__/
+.mkdocs-cache/
+
+# Environment files
 .env
-.env.*
+.env*.local
 !.env.example
-deployments.local.json
+.env.contract
 
-# Editors / OS
+# Logs
+*.log
+pnpm-debug.log*
+
+# OS & Editor
 .DS_Store
+*.pem
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 .idea/
-.vscode/

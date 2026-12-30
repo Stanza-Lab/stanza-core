@@ -1,202 +1,192 @@
-# Soroban Sentinel
+# Stanza Core
 
-[![CI](https://github.com/Streams-Hq/soroban-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/Streams-Hq/soroban-sentinel/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/badge/docs-streams--hq.github.io%2Fsoroban--sentinel-8b5cf6)](https://streams-hq.github.io/soroban-sentinel/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Stellar](https://img.shields.io/badge/network-stellar%20testnet-7B3FE4)](https://stellar.expert/explorer/testnet/contract/CC4TQFW5GLQTOKWTDE7IJWPQFWJ4NWVMJGBFWB76PUP3T7CEOVVSQW6O)
-[![Node](https://img.shields.io/badge/node-%E2%89%A522.6-339933)](package.json)
+[![CI](https://github.com/Streams-Hq/stanza-core/actions/workflows/ci.yml/badge.svg)](https://github.com/Streams-Hq/stanza-core/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-streams--hq.github.io%2Fstanza--core-blue)](https://streams-hq.github.io/stanza-core/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Stellar testnet](https://img.shields.io/badge/network-Stellar%20testnet-blueviolet)](https://stellar.expert/explorer/testnet/contract/CCU46KKVJ5DS4V4XUEMZBY4S2W5YUTMIE7JIUAQ3DJGMYRYIII6C35VM)
+[![soroban-sdk 30.1.0](https://img.shields.io/badge/soroban--sdk-30.1.0-orange)](contracts/stanza/Cargo.toml)
+[![Stellar CLI 30.1.0](https://img.shields.io/badge/stellar--cli-30.1.0-informational)](https://github.com/stellar/stellar-cli/releases/tag/v30.1.0)
 
-**Watch Soroban contracts before their state expires.**
+Stanza Core is the Soroban contract for non-custodial recurring subscriptions on
+Stellar. A merchant publishes a plan, a subscriber approves a capped SEP-41
+allowance, and anyone can charge a due cycle. The contract pulls exactly one
+cycle's price with `transfer_from`, never holds funds, and has no admin or
+upgrade path.
 
-Every Soroban storage entry has a time-to-live. When it runs out the entry is
-archived, and a contract whose *instance* is archived stops accepting calls
-entirely — its balances are frozen until somebody pays to restore the footprint.
-Nothing in the RPC API, the CLI, or the network protocol warns an operator that
-the deadline is approaching.
+## Two repositories
 
-Soroban Sentinel turns that deadline into something you can see, forecast, and
-put in CI.
+| Repository | Role | Contents |
+| --- | --- | --- |
+| [stanza-core](https://github.com/Streams-Hq/stanza-core) | Core protocol | The Soroban contract in `contracts/stanza`, 15 Rust unit tests, protocol and contract reference docs, testnet deployment record, deploy script |
+| [stanza-app](https://github.com/Streams-Hq/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, the Next.js web app, and user/developer docs |
 
-```console
-$ sentinel scan
+The two repositories connect through `deployments/testnet.json`. The app reads
+the deployed contract id as `NEXT_PUBLIC_STANZA_CONTRACT_ID` in
+`apps/web/.env.example` and `STANZA_CONTRACT_ID` in `indexer/.env.example`.
 
-Soroban Sentinel · testnet · ledger 5515284
+## Live on testnet
 
-STATE     LABEL                         CONTRACT      EXPIRES IN  ESTIMATED EXPIRY  LEDGERS
--------------------------------------------------------------------------------------------
-URGENT    Sentinel registry (self)      CC4TQFW5GLQT      6d 23h  2026-11-09 06:13  120952
-OK        Native XLM Stellar Asset Con  CDLZFC3SYJYD    170d 21h  2027-04-22 03:50  2953151
-
-1 healthy · 0 watch · 1 urgent · 0 critical · 0 archived
-```
-
-Two halves:
-
-1. **`sentinel-registry`** — a small, fundless, admin-less Soroban contract that
-   holds a public watchlist of contracts and who owns them.
-2. **`sentinel`** — a CLI + TypeScript SDK that reads `liveUntilLedgerSeq` for
-   each watched contract, converts it into a wall-clock expiry, classifies the
-   risk, and exits non-zero when something is about to die.
-
-## Why this only exists on Stellar
-
-Soroban has **state rent**: ledger entries are not permanent. Persistent and
-instance entries carry a `liveUntilLedgerSeq`, and the whole design of a
-contract has to account for it. Stellar is the only major smart-contract
-ecosystem where "my contract silently stopped working after a quiet month" is a
-real, protocol-level failure mode.
-
-That makes this tooling Stellar-native rather than chain-agnostic:
-
-- The instance ledger key is derivable from the contract id alone, so *any*
-  contract can be monitored without its storage layout.
-- TTLs move with ledger closes (~5s), so forecasts are ledger arithmetic on
-  protocol parameters, not cron approximations.
-- Restoration is a `RestoreFootprint` operation, which anyone can pay for — the
-  economics only make sense because Soroban archival is permissionless to fix.
-
-## Quick start
-
-Requires Node.js 22.6+ (the CLI runs TypeScript directly; there is no build
-step).
-
-```bash
-git clone https://github.com/Streams-Hq/soroban-sentinel.git
-cd soroban-sentinel
-npm install
-
-# Any contract id on any Stellar network
-node packages/cli/src/index.ts scan \
-  --contract CC4TQFW5GLQTOKWTDE7IJWPQFWJ4NWVMJGBFWB76PUP3T7CEOVVSQW6O
-
-# Or everything in deployments.json (the default config)
-node packages/cli/src/index.ts scan
-
-# Machine-readable, for dashboards and CI
-node packages/cli/src/index.ts scan --json
-```
-
-Read-only commands need no key: on testnet and futurenet a throwaway account is
-funded by friendbot for RPC simulation.
-
-## The watchlist
-
-The registry is public infrastructure: anyone can register a contract, and only
-the registering address can remove it. There are no fees, no admin, and no
-upgrade authority — it holds no funds.
-
-```bash
-# Read the public watchlist
-node packages/cli/src/index.ts registry list
-
-# Add your contract (needs SENTINEL_SECRET)
-SENTINEL_SECRET=S... node packages/cli/src/index.ts registry add \
-  --target CC4TQFW5GLQTOKWTDE7IJWPQFWJ4NWVMJGBFWB76PUP3T7CEOVVSQW6O \
-  --label "Payroll streams v2" \
-  --warn-ledgers 518400
-```
-
-`sentinel scan --registry <id>` then monitors the whole list, so a keeper has one
-source of truth for "what should I be watching on this network?".
-
-## CLI
-
-| Command | Purpose |
+| Field | Value |
 | --- | --- |
-| `scan` | Forecast archival for targets, human or `--json` output |
-| `verify` | Same data, exit `2` when a contract is critical or archived |
-| `registry list` | Print the on-chain watchlist |
-| `registry add` / `remove` | Maintain your own entries |
-| `doctor` | RPC health, ledger, protocol, network config |
+| Network | testnet |
+| Contract | [`CCU46KKVJ5DS4V4XUEMZBY4S2W5YUTMIE7JIUAQ3DJGMYRYIII6C35VM`](https://stellar.expert/explorer/testnet/contract/CCU46KKVJ5DS4V4XUEMZBY4S2W5YUTMIE7JIUAQ3DJGMYRYIII6C35VM) |
+| Wasm hash | `2ed00ebcb0fc8e89c9dcaa4d30ba0338c1b292bb0730ba1b32d1337a20a11ede` |
+| Deploy transaction | `e00397d2b8ea9fcc5048e4369b46a60e56d4da88024479f29a53efceb6f278ca` |
+| Demo plan | #0, 1 XLM / 30 days / 12-cycle cap |
+| Demo subscription | #0, 1 cycle charged |
 
-Full flags, environment variables and exit codes: [`docs/CLI.md`](docs/CLI.md).
+!!! note
+    The contract is unaudited testnet software. Do not use it with real funds.
 
-## Risk model
+## How a cycle settles
 
-| State | Meaning |
-| --- | --- |
-| `OK` | More than a warn window of ledgers left |
-| `WATCH` | Inside the warn window — plan an extension |
-| `URGENT` | A third of the window left |
-| `CRITICAL` | A tenth of the window left — act now |
-| `ARCHIVED` | The entry is not live: archived, or the contract was never deployed |
-
-Readings are capped by the network's `maxEntryTtl`. On testnet that cap is about
-seven days, so a contract that was just written can still read `URGENT` against
-a 30-day window. That is the cap talking, not your contract — set
-`--warn-ledgers` below the cap if you want a calmer signal on testnet.
-
-## Deployments
-
-| Network | Registry | Wasm hash | Deployed |
-| --- | --- | --- | --- |
-| Testnet | [`CC4TQFW5GLQTOKWTDE7IJWPQFWJ4NWVMJGBFWB76PUP3T7CEOVVSQW6O`](https://stellar.expert/explorer/testnet/contract/CC4TQFW5GLQTOKWTDE7IJWPQFWJ4NWVMJGBFWB76PUP3T7CEOVVSQW6O) | `c1ed6c44…862c` | 2026-11-02 |
-
-Machine-readable record: [`deployments.json`](deployments.json). Mainnet is not
-deployed yet; see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the sequence.
+```text
+merchant:   create_plan(token, amount, period, trial, max_cycles)
+subscriber: token.approve(contract, amount * N, live_until_ledger)
+subscriber: subscribe(plan_id)                -> next_charge_at = now + trial
+anyone:     charge(sub_id)                    -> due when now >= next_charge_at
+            1. write cycles_charged, total_paid, next_charge_at
+            2. token.transfer_from(contract -> subscriber -> merchant, amount)
+contract balance: always 0
+```
 
 ## Repository layout
 
-```
-soroban-sentinel/
-├── contracts/registry/     # The watchlist contract (soroban-sdk 28, wasm32v1-none)
-├── packages/sdk/           # TTL math, footprint keys, RPC scan, watchlist client
-├── packages/cli/           # `sentinel` command
-├── scripts/deploy.ts       # Upload + create + seed, no Stellar CLI needed
-├── site/                   # Documentation site (GitHub Pages)
-├── prompts/                # System prompts for coding agents building on this repo
-└── docs/                   # Architecture, CLI, contract spec, deployment, roadmap
+```text
+stanza-core/
+├── contracts/
+│   └── stanza/
+│       ├── Cargo.toml
+│       ├── rust-toolchain.toml
+│       └── src/
+│           ├── lib.rs
+│           └── test.rs
+├── deployments/
+│   └── testnet.json
+├── docs/
+│   ├── index.md
+│   ├── introduction.md
+│   ├── protocol.md
+│   ├── contract-reference.md
+│   ├── contributing.md
+│   └── developers/
+│       ├── local-setup.md
+│       └── deployment.md
+├── scripts/
+│   ├── deploy-testnet.mjs
+│   ├── create-issues.sh
+│   └── setup-repo-settings.sh
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── docs.yml
+├── rust-toolchain.toml
+├── package.json
+├── requirements-docs.txt
+├── mkdocs.yml
+├── README.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE
+└── .gitignore
 ```
 
-## Development
+## Quick start
+
+Use the current Stellar developer build guide.
+
+| Requirement | Value |
+| --- | --- |
+| Rust | stable 1.92+ (current stable 1.101.0). `stellar-cli` 30.1.0 rejects 1.91.0. |
+| Wasm target | `wasm32v1-none` |
+| Stellar CLI | 30.1.0+ |
+| Node.js | 20+ |
+| pnpm | 10.30.1 |
 
 ```bash
-make test        # cargo test + node --test
-make clippy      # lints, warnings are errors
-npm run typecheck
-make wasm        # requires stellar-cli v25.2.0+
+rustup target add wasm32v1-none
+pnpm install
+pnpm contract:test
+pnpm contract:build
 ```
 
-## Documentation
+`pnpm contract:test` runs 15 tests. `pnpm contract:build` runs
+`stellar contract build` and writes:
 
-- Site: <https://streams-hq.github.io/soroban-sentinel/>
-- [Architecture](docs/ARCHITECTURE.md) — how TTL, footprints and risk scoring work
-- [Contract spec](docs/CONTRACT_SPEC.md) — registry ABI, errors, events, invariants
-- [CLI reference](docs/CLI.md)
-- [Deployment](docs/DEPLOYMENT.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Submission pack](docs/SUBMISSION.md)
+```text
+contracts/stanza/target/wasm32v1-none/release/stanza_subscriptions.wasm
+```
 
-## Maintainers
+Deploy to testnet. No `.env.example` copy is needed:
 
-| Maintainer | Area | Contact |
+```bash
+stellar keys generate stanza-deployer --network testnet --fund
+STELLAR_SECRET="$(stellar keys secret stanza-deployer)" pnpm deploy:testnet
+```
+
+Or with the Stellar CLI:
+
+```bash
+stellar contract deploy \
+  --wasm contracts/stanza/target/wasm32v1-none/release/stanza_subscriptions.wasm \
+  --source stanza-deployer --network testnet
+```
+
+See [docs/developers/local-setup.md](docs/developers/local-setup.md) and
+[docs/developers/deployment.md](docs/developers/deployment.md).
+
+## Scripts
+
+| Script | Command | Purpose |
 | --- | --- | --- |
-| TechSis ([@Deyanju23](https://github.com/Deyanju23)) | Contract, keeper CLI, releases | GitHub issue or `@Deyanju23` |
+| Build wasm | `pnpm contract:build` | Runs `stellar contract build` for `contracts/stanza`. |
+| Test contract | `pnpm contract:test` | Runs the 15 Rust unit tests. |
+| Format check | `pnpm contract:fmt` | Runs `cargo fmt --check`. |
+| Deploy testnet | `pnpm deploy:testnet` | Uploads the wasm, deploys the contract, writes `deployments/testnet.json`. |
+| Docs serve | `pnpm docs:serve` | Serves the MkDocs site locally. |
+| Docs build | `pnpm docs:build` | Runs `mkdocs build --strict`. |
 
-Security reports go through [`SECURITY.md`](SECURITY.md), not a public issue.
+Helper shell scripts:
 
-## Community
+| Script | Purpose |
+| --- | --- |
+| `scripts/create-issues.sh` | Creates the core backlog issues with labels. |
+| `scripts/setup-repo-settings.sh` | Configures labels, merge settings, branch protection, and Pages. |
 
-- [Stellar developer Discord](https://discord.gg/stellardev) —
-  `#soroban` and `#dev-discussion` for protocol questions
-- [Soroban docs](https://developers.stellar.org/docs/build/smart-contracts/overview)
+## Deployment summary
+
+- Network: Stellar testnet (Test SDF Network ; September 2015)
+- RPC: `https://soroban-testnet.stellar.org`
+- Contract:
+  `CCU46KKVJ5DS4V4XUEMZBY4S2W5YUTMIE7JIUAQ3DJGMYRYIII6C35VM`
+- Wasm sha256:
+  `2ed00ebcb0fc8e89c9dcaa4d30ba0338c1b292bb0730ba1b32d1337a20a11ede`
+- Deployer: `GDGAHMPRNGREQ72RDWJB6JWKR2VMIH73AURSDGCLWIPRL3T6Y52LLG62`
+- Demo merchant: `GDEUR25LEQXC4S55F36F2OWP6DHSLJT2KQXI2U6U72GCKKW5NN657VOG`
+- Demo subscriber: `GDO4BYKZKRL4NDQTR3DFPHLLY3G42OJBHFIOPGRRMHMWJCB4B4B34GC7`
+- Demo plan #0: 1 XLM / 30 days / 12-cycle cap
+- Demo subscription #0: 1 cycle charged, `total_paid = 10000000`
+- Deploy transaction:
+  `e00397d2b8ea9fcc5048e4369b46a60e56d4da88024479f29a53efceb6f278ca`
+- Full record: [deployments/testnet.json](deployments/testnet.json)
+
+The ABI has 10 error codes, 7 event topics, and the same function names, args,
+and returns expected by [stanza-app](https://github.com/Streams-Hq/stanza-app).
 
 ## Contributing
 
-Start with [`CONTRIBUTING.md`](CONTRIBUTING.md). `good first issue` marks work
-scoped for a first contribution; the rest of the backlog is listed in
-[`docs/ROADMAP.md`](docs/ROADMAP.md).
-
-<a href="https://github.com/Streams-Hq/soroban-sentinel/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Streams-Hq/soroban-sentinel" alt="Contributors" />
-</a>
+Stanza is in the Stellar Drips Wave program. Issues carry Wave labels, `good
+first issue`, and `complexity: low|mid|high`. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) and pick an issue from
+[Streams-Hq/stanza-core/issues](https://github.com/Streams-Hq/stanza-core/issues).
 
 ## Security
 
-The registry holds no funds and has no privileged roles. Read
-[`SECURITY.md`](SECURITY.md) before reporting anything, and do not open a public
-issue for a vulnerability.
+The contract is unaudited testnet software. It never holds funds, only calls
+`transfer_from` for the plan amount to the plan merchant, and has no admin,
+owner, upgrade, or pause function. Report vulnerabilities through GitHub
+Security Advisories; see [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT. See [LICENSE](LICENSE).

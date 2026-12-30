@@ -1,48 +1,66 @@
-# Security Policy
+# Security policy
+
+## Audit status
+
+Stanza Core is unaudited testnet software. Do not use it with real funds.
+
+## What the contract can and cannot do
+
+The contract can:
+
+- Pull exactly one plan cycle's `amount` from the subscriber to the plan's
+  merchant with the SEP-41 `transfer_from` call, using the allowance the
+  subscriber granted it.
+
+The contract cannot:
+
+- Hold a token balance. Its balance is always zero.
+- Transfer to any address other than the plan merchant.
+- Charge before `next_charge_at`, past `max_cycles`, on a non-active
+  subscription, or on a retired plan.
+- Add admin, owner, upgrade, or pause functions. It is immutable once
+  deployed.
+
+The subscriber controls `pause`, `resume`, and `cancel`. Permissionless
+charging by any account is intended.
 
 ## Scope
 
-This repository contains:
+In scope: the contract source in `contracts/stanza`.
 
-- `contracts/registry` — the on-chain watchlist (`sentinel-registry` wasm)
-- `packages/sdk`, `packages/cli` — the `sentinel` keeper tooling
-- `scripts/deploy.ts` — deployment helper
+Out of scope:
 
-In scope: loss or lockup of funds, unauthorized watchlist mutation, denial of
-service against the registry, and keeper behaviour that could cause an operator
-to miss an archival deadline.
+- The Stellar network, Soroban host, and `@stellar/stellar-sdk`
+- Wallets such as Freighter
+- Compromised user or merchant keys
+- A lying RPC provider
+- A malicious SEP-41 token contract
 
-Out of scope: the Stellar network itself, Soroban host behavior, and upstream
-protocol limits on TTL extension.
+The application repository
+[stanza-app](https://github.com/Streams-Hq/stanza-app) has its own security
+policy for the SDK, indexer, and web app.
 
-## Reporting
+## Reporting a vulnerability
 
-Do **not** open a public issue for a vulnerability. Use GitHub's private
-vulnerability reporting ("Security" tab → "Report a vulnerability") or email the
-maintainer listed in `README.md`.
+Use GitHub Security Advisories:
+<https://github.com/Streams-Hq/stanza-core/security/advisories/new>.
 
-Include the affected commit, a reproduction, and the impact you believe it has.
-You will get an acknowledgement within 72 hours.
+Do not open a public issue for a vulnerability.
 
-## Contract risk notes
+## What to expect
 
-The registry holds **no funds and has no admin**. It cannot transfer tokens,
-upgrade itself, or change another contract's state. Its only privileged action
-is "the owner of a watch may remove it", which is enforced with
-`Address::require_auth`.
+We aim to acknowledge a report within 72 hours, confirm or reject it, and agree
+on a disclosure timeline with you.
 
-Consumers should still be aware that:
+## Known non-vulnerabilities
 
-- The watchlist is a *declaration*, not an attestation. Registering a contract
-  does not mean the maintainers vouch for it.
-- Liveness data comes from a Soroban RPC endpoint. A malicious RPC can report
-  optimistic TTLs, so run `sentinel` against an endpoint you trust, and prefer
-  more than one for anything critical.
-- Archival is a protocol-level event. `sentinel` forecasts it; it cannot prevent
-  it. Extension must be done by the owning contract, and restoration by anyone
-  willing to pay the fee.
-
-## Supported versions
-
-The registry is immutable once deployed; security fixes ship as a new contract
-id, recorded in `deployments.json` and the release notes.
+- **No allowance check at subscribe** — `subscribe` does not check the token
+  allowance. A charge without enough allowance fails at `transfer_from`.
+- **Immutable plans** — price, token, period, trial, and cap cannot change after
+  creation. Merchants publish a new plan instead.
+- **Unbounded id index vectors** — `plans_of`, `subs_of`, and `subs_of_plan`
+  grow without a cap. This is a read-cost and storage growth concern, not a
+  fund risk.
+- **Contract immutability** — there is no upgrade path by design.
+- **Permissionless charging** — anyone can call `charge`, but it can only move
+  one due cycle to the plan merchant.
