@@ -5,19 +5,16 @@ publishes a plan, a subscriber approves a capped SEP-41 allowance, and anyone
 can charge a due cycle. The Soroban contract pulls exactly one cycle's price
 with `transfer_from` and never holds funds.
 
-This documentation site covers both repositories:
+This is the single documentation site for both repositories:
 
 | Repository | Role | Contents |
 | --- | --- | --- |
 | [Stanza-Lab/stanza-core](https://github.com/Stanza-Lab/stanza-core) | Core protocol | Soroban contract in `contracts/stanza`, 15 Rust unit tests, protocol and contract reference docs, testnet deployment record, deploy script |
-| [Stanza-Lab/stanza-app](https://github.com/Stanza-Lab/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, the Next.js 14 web app, and the app docs site |
+| [Stanza-Lab/stanza-app](https://github.com/Stanza-Lab/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, and the Next.js 14 web app |
 
 The two repositories connect through one value: the deployed contract id in
 [`deployments/testnet.json`](https://github.com/Stanza-Lab/stanza-core/blob/main/deployments/testnet.json).
 The app reads it as `NEXT_PUBLIC_STANZA_CONTRACT_ID` and `STANZA_CONTRACT_ID`.
-
-The app has its own deeper docs at
-[stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/).
 
 ## Live on testnet
 
@@ -35,9 +32,8 @@ The app has its own deeper docs at
 
 - **Core protocol:** [Introduction](introduction.md), [Protocol](protocol.md),
   and [Contract reference](contract-reference.md).
-- **Application:** [App overview](application.md) covers the SDK, indexer, and
-  web app. Full app docs are at
-  [stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/).
+- **Application:** [App overview](application.md) covers the SDK, indexer,
+  and web app.
 - **Build the core:** [Core local setup](developers/local-setup.md) and
   [Deployment](developers/deployment.md).
 - **Contribute:** [Contributing](contributing.md).

@@ -72,5 +72,4 @@ pnpm docs:build
 The web app, SDK, and indexer live in
 [stanza-app](https://github.com/Stanza-Lab/stanza-app). See
 [Application (stanza-app)](../application.md) for a quick start, environment
-variables, and scripts. The full app docs are at
-[stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/).
+variables, and scripts.

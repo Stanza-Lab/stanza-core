@@ -57,10 +57,8 @@ Stanza is split across two repositories:
 | Repository | Role |
 | --- | --- |
 | [stanza-core](https://github.com/Stanza-Lab/stanza-core) | This repository. The contract in `contracts/stanza`, contract tests, protocol and contract reference docs, and the testnet deployment record. |
-| [stanza-app](https://github.com/Stanza-Lab/stanza-app) | The application layer: `@stanza/sdk`, `@stanza/indexer`, the Next.js web app, and user/developer docs. |
+| [stanza-app](https://github.com/Stanza-Lab/stanza-app) | The application layer: `@stanza/sdk`, `@stanza/indexer`, and the Next.js web app. |
 
 The app mirrors this contract's ABI in `packages/sdk` and reads the deployed
 contract id from `deployments/testnet.json`. See
-[Application (stanza-app)](application.md) for the SDK, indexer, and web app,
-and [stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/)
-for the full app docs.
+[Application (stanza-app)](application.md) for the SDK, indexer, and web app.

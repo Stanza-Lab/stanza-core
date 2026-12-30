@@ -23,7 +23,6 @@ nav:
       - Core local setup: developers/local-setup.md
       - Deployment: developers/deployment.md
   - Contributing: contributing.md
-  - App docs: https://stanza-lab.github.io/stanza-app/
 
 extra:
   social:

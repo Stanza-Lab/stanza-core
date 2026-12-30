@@ -5,15 +5,15 @@ The application repository,
 Stanza protocol usable. It contains the TypeScript SDK, the event indexer, and
 the Next.js web app.
 
-Its own documentation site is
-[stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/).
+Its documentation is part of the single Stanza docs site that covers both
+repositories.
 
 ## Two repositories, one protocol
 
 | Repository | Role | Contents |
 | --- | --- | --- |
 | [Stanza-Lab/stanza-core](https://github.com/Stanza-Lab/stanza-core) | Core protocol | Soroban contract in `contracts/stanza`, 15 Rust unit tests, protocol and contract reference docs, testnet deployment record |
-| [Stanza-Lab/stanza-app](https://github.com/Stanza-Lab/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, the Next.js 14 web app, and app docs |
+| [Stanza-Lab/stanza-app](https://github.com/Stanza-Lab/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, and the Next.js 14 web app |
 
 The two repositories connect through one value: the deployed contract id in
 [`deployments/testnet.json`](https://github.com/Stanza-Lab/stanza-core/blob/main/deployments/testnet.json).
@@ -83,7 +83,6 @@ or subscribe to the demo plan.
 | `pnpm --filter @stanza/sdk test` | build and run the 16 SDK tests |
 | `pnpm --filter @stanza/indexer build` | compile the indexer |
 | `pnpm --filter @stanza/web build` | build the Next.js app |
-| `pnpm docs:serve` / `pnpm docs:build` | app docs preview / strict build |
 
 ## Environment
 
@@ -108,9 +107,6 @@ platform before you build, and redeploy after a change.
   (Render, Fly.io, Railway).
 - **After a core redeploy**: copy the new contract id into
   `apps/web/.env.local`, `indexer/.env`, and the hosting environment variables.
-
-App deployment details:
-[stanza-lab.github.io/stanza-app/developers/deployment](https://stanza-lab.github.io/stanza-app/developers/deployment/).
 
 ## Contributing
 

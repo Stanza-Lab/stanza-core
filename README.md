@@ -18,7 +18,7 @@ upgrade path.
 | Repository | Role | Contents |
 | --- | --- | --- |
 | [stanza-core](https://github.com/Stanza-Lab/stanza-core) | Core protocol | The Soroban contract in `contracts/stanza`, 15 Rust unit tests, protocol and contract reference docs, testnet deployment record, deploy script |
-| [stanza-app](https://github.com/Stanza-Lab/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, the Next.js web app, and user/developer docs |
+| [stanza-app](https://github.com/Stanza-Lab/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, and the Next.js web app |
 
 The two repositories connect through `deployments/testnet.json`. The app reads
 the deployed contract id as `NEXT_PUBLIC_STANZA_CONTRACT_ID` in
@@ -26,10 +26,9 @@ the deployed contract id as `NEXT_PUBLIC_STANZA_CONTRACT_ID` in
 
 ## Documentation
 
-The combined docs site covers both repositories:
+The single docs site for both repositories:
 
-- **Stanza docs (core + app overview):** <https://stanza-lab.github.io/stanza-core/>
-- **Stanza App docs:** <https://stanza-lab.github.io/stanza-app/>
+- **Stanza docs:** <https://stanza-lab.github.io/stanza-core/>
 
 The site includes the protocol, contract reference, local setup, deployment,
 and an [application overview](docs/application.md) of the SDK, indexer, and web

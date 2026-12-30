@@ -53,13 +53,11 @@ hosting environment (Vercel / indexer host) and local `.env` files.
 
 ## 6. Docs site
 
-Push to `main` to rebuild and deploy the combined docs site. The Docs workflow
-runs `mkdocs build --strict` and deploys to GitHub Pages:
-
-- Core and app overview:
-  [stanza-lab.github.io/stanza-core](https://stanza-lab.github.io/stanza-core/)
-- App docs:
-  [stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/)
+Push to `main` to rebuild and deploy the single docs site for both
+repositories. The Docs workflow runs `mkdocs build --strict` and deploys to
+GitHub Pages at
+[stanza-lab.github.io/stanza-core](https://stanza-lab.github.io/stanza-core/).
+The app repository does not have its own docs site.
 
 Run `pnpm docs:build` locally before pushing a docs change.
 
