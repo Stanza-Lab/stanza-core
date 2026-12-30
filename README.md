@@ -1,7 +1,7 @@
 # Stanza Core
 
-[![CI](https://github.com/Streams-Hq/stanza-core/actions/workflows/ci.yml/badge.svg)](https://github.com/Streams-Hq/stanza-core/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/badge/docs-streams--hq.github.io%2Fstanza--core-blue)](https://streams-hq.github.io/stanza-core/)
+[![CI](https://github.com/Stanza-Lab/stanza-core/actions/workflows/ci.yml/badge.svg)](https://github.com/Stanza-Lab/stanza-core/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-stanza--lab.github.io%2Fstanza--core-blue)](https://stanza-lab.github.io/stanza-core/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Stellar testnet](https://img.shields.io/badge/network-Stellar%20testnet-blueviolet)](https://stellar.expert/explorer/testnet/contract/CCU46KKVJ5DS4V4XUEMZBY4S2W5YUTMIE7JIUAQ3DJGMYRYIII6C35VM)
 [![soroban-sdk 30.1.0](https://img.shields.io/badge/soroban--sdk-30.1.0-orange)](contracts/stanza/Cargo.toml)
@@ -17,12 +17,23 @@ upgrade path.
 
 | Repository | Role | Contents |
 | --- | --- | --- |
-| [stanza-core](https://github.com/Streams-Hq/stanza-core) | Core protocol | The Soroban contract in `contracts/stanza`, 15 Rust unit tests, protocol and contract reference docs, testnet deployment record, deploy script |
-| [stanza-app](https://github.com/Streams-Hq/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, the Next.js web app, and user/developer docs |
+| [stanza-core](https://github.com/Stanza-Lab/stanza-core) | Core protocol | The Soroban contract in `contracts/stanza`, 15 Rust unit tests, protocol and contract reference docs, testnet deployment record, deploy script |
+| [stanza-app](https://github.com/Stanza-Lab/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, the Next.js web app, and user/developer docs |
 
 The two repositories connect through `deployments/testnet.json`. The app reads
 the deployed contract id as `NEXT_PUBLIC_STANZA_CONTRACT_ID` in
 `apps/web/.env.example` and `STANZA_CONTRACT_ID` in `indexer/.env.example`.
+
+## Documentation
+
+The combined docs site covers both repositories:
+
+- **Stanza docs (core + app overview):** <https://stanza-lab.github.io/stanza-core/>
+- **Stanza App docs:** <https://stanza-lab.github.io/stanza-app/>
+
+The site includes the protocol, contract reference, local setup, deployment,
+and an [application overview](docs/application.md) of the SDK, indexer, and web
+app.
 
 ## Live on testnet
 
@@ -68,6 +79,7 @@ stanza-core/
 │   ├── introduction.md
 │   ├── protocol.md
 │   ├── contract-reference.md
+│   ├── application.md
 │   ├── contributing.md
 │   └── developers/
 │       ├── local-setup.md
@@ -171,14 +183,14 @@ Helper shell scripts:
 - Full record: [deployments/testnet.json](deployments/testnet.json)
 
 The ABI has 10 error codes, 7 event topics, and the same function names, args,
-and returns expected by [stanza-app](https://github.com/Streams-Hq/stanza-app).
+and returns expected by [stanza-app](https://github.com/Stanza-Lab/stanza-app).
 
 ## Contributing
 
 Stanza is in the Stellar Drips Wave program. Issues carry Wave labels, `good
 first issue`, and `complexity: low|mid|high`. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) and pick an issue from
-[Streams-Hq/stanza-core/issues](https://github.com/Streams-Hq/stanza-core/issues).
+[Stanza-Lab/stanza-core/issues](https://github.com/Stanza-Lab/stanza-core/issues).
 
 ## Security
 

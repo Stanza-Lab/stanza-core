@@ -54,7 +54,7 @@ topic. The event body is a map with the struct fields.
 | `plan_act` | `PlanStatusChanged` | `plan_id`, `merchant`, `active` |
 
 The app mirrors these names in `packages/sdk/src/types.ts` and
-`packages/sdk/src/events.ts` in [stanza-app](https://github.com/Streams-Hq/stanza-app).
+`packages/sdk/src/events.ts` in [stanza-app](https://github.com/Stanza-Lab/stanza-app).
 
 ## Functions
 

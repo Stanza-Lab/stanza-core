@@ -3,7 +3,7 @@
 # Requires the GitHub CLI (`gh`) and an authenticated session.
 set -euo pipefail
 
-REPO="${REPO:-Streams-Hq/stanza-core}"
+REPO="${REPO:-Stanza-Lab/stanza-core}"
 
 ensure_label() {
   local name="$1" color="$2" desc="${3:-}"

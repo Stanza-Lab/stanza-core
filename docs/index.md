@@ -1,20 +1,23 @@
-# Stanza Core
+# Stanza
 
-Stanza Core is the Soroban contract behind Stanza, non-custodial recurring
-subscriptions on Stellar. A merchant publishes a plan, a subscriber approves a
-capped SEP-41 allowance, and anyone can charge a due cycle. The contract pulls
-exactly one cycle's price with `transfer_from` and never holds funds.
+Stanza is non-custodial recurring subscriptions on Stellar. A merchant
+publishes a plan, a subscriber approves a capped SEP-41 allowance, and anyone
+can charge a due cycle. The Soroban contract pulls exactly one cycle's price
+with `transfer_from` and never holds funds.
 
-## Two repositories
+This documentation site covers both repositories:
 
 | Repository | Role | Contents |
 | --- | --- | --- |
-| [stanza-core](https://github.com/Streams-Hq/stanza-core) | Core protocol | The Soroban contract in `contracts/stanza`, 15 Rust unit tests, protocol and contract reference docs, testnet deployment record, deploy script |
-| [stanza-app](https://github.com/Streams-Hq/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, the Next.js web app, and user/developer docs |
+| [Stanza-Lab/stanza-core](https://github.com/Stanza-Lab/stanza-core) | Core protocol | Soroban contract in `contracts/stanza`, 15 Rust unit tests, protocol and contract reference docs, testnet deployment record, deploy script |
+| [Stanza-Lab/stanza-app](https://github.com/Stanza-Lab/stanza-app) | Application | `@stanza/sdk`, `@stanza/indexer`, the Next.js 14 web app, and the app docs site |
 
-The two repositories connect through `deployments/testnet.json`. The app reads
-the deployed contract id as `NEXT_PUBLIC_STANZA_CONTRACT_ID` and
-`STANZA_CONTRACT_ID`.
+The two repositories connect through one value: the deployed contract id in
+[`deployments/testnet.json`](https://github.com/Stanza-Lab/stanza-core/blob/main/deployments/testnet.json).
+The app reads it as `NEXT_PUBLIC_STANZA_CONTRACT_ID` and `STANZA_CONTRACT_ID`.
+
+The app has its own deeper docs at
+[stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/).
 
 ## Live on testnet
 
@@ -30,20 +33,25 @@ the deployed contract id as `NEXT_PUBLIC_STANZA_CONTRACT_ID` and
 
 ## Where to start
 
-- [Introduction](introduction.md) — why Stanza exists and how a billing cycle works.
-- [Protocol](protocol.md) — plan and subscription rules, status machine, invariants.
-- [Contract reference](contract-reference.md) — storage, events, errors, functions.
-- [Local setup](developers/local-setup.md) — build and test the contract.
-- [Deployment](developers/deployment.md) — deploy to Stellar testnet.
+- **Core protocol:** [Introduction](introduction.md), [Protocol](protocol.md),
+  and [Contract reference](contract-reference.md).
+- **Application:** [App overview](application.md) covers the SDK, indexer, and
+  web app. Full app docs are at
+  [stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/).
+- **Build the core:** [Core local setup](developers/local-setup.md) and
+  [Deployment](developers/deployment.md).
+- **Contribute:** [Contributing](contributing.md).
 
 ## At a glance
 
 | Layer | Stack |
 | --- | --- |
-| Contract | Rust, `soroban-sdk` 30.1.0 |
+| Contract | Rust, `soroban-sdk` 30.1.0, immutable once deployed |
 | Payment rail | SEP-41 `approve` / `transfer_from` |
-| App | Next.js 14 + `@stanza/sdk` + `@stanza/indexer` in [stanza-app](https://github.com/Streams-Hq/stanza-app) |
+| SDK | `@stanza/sdk` (TypeScript, `bigint` only) in [stanza-app](https://github.com/Stanza-Lab/stanza-app) |
+| Indexer | Node.js + Express + SQLite in [stanza-app](https://github.com/Stanza-Lab/stanza-app) |
+| Web app | Next.js 14 + Tailwind + Freighter in [stanza-app](https://github.com/Stanza-Lab/stanza-app) |
 
 !!! warning "Testnet software"
-    The contract is unaudited and currently deployed only to Stellar testnet.
-    Do not use it with real funds.
+    Stanza is unaudited and currently deployed only to Stellar testnet. Do not
+    use it with real funds.

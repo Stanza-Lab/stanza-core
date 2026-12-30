@@ -3,7 +3,7 @@
 # Requires the GitHub CLI (`gh`) with admin access.
 set -euo pipefail
 
-REPO="${REPO:-Streams-Hq/stanza-core}"
+REPO="${REPO:-Stanza-Lab/stanza-core}"
 
 echo "Configuring $REPO ..."
 
@@ -61,5 +61,5 @@ echo "Done."
 echo "Manual steps remaining:"
 echo "  1. Check Pages is enabled with source GitHub Actions:"
 echo "     https://github.com/$REPO/settings/pages"
-echo "  2. After the docs workflow runs, open https://streams-hq.github.io/stanza-core/"
+echo "  2. After the docs workflow runs, open https://stanza-lab.github.io/stanza-core/"
 echo "  3. Confirm branch protection required checks match the CI job names."

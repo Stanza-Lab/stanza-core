@@ -39,12 +39,29 @@ deployer, timestamps, explorer URL, deploy transaction, and upload transaction.
 Also record the demo merchant and subscriber addresses and ids.
 
 Then update the app defaults in
-[stanza-app](https://github.com/Streams-Hq/stanza-app):
+[stanza-app](https://github.com/Stanza-Lab/stanza-app) and the docs site:
 
 - `apps/web/.env.example` -> `NEXT_PUBLIC_STANZA_CONTRACT_ID`
 - `indexer/.env.example` -> `STANZA_CONTRACT_ID`
 - `README.md`, `docs/index.md`, and `docs/developers/environment.md` contract
   references
+- In `stanza-core`: `docs/index.md`, `docs/application.md`,
+  `docs/contract-reference.md`, this page, and `deployments/testnet.json`
+
+Also update `NEXT_PUBLIC_STANZA_CONTRACT_ID` and `STANZA_CONTRACT_ID` in the
+hosting environment (Vercel / indexer host) and local `.env` files.
+
+## 6. Docs site
+
+Push to `main` to rebuild and deploy the combined docs site. The Docs workflow
+runs `mkdocs build --strict` and deploys to GitHub Pages:
+
+- Core and app overview:
+  [stanza-lab.github.io/stanza-core](https://stanza-lab.github.io/stanza-core/)
+- App docs:
+  [stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/)
+
+Run `pnpm docs:build` locally before pushing a docs change.
 
 ## 4. Smoke test
 

@@ -1,12 +1,12 @@
 # Contributing
 
-See [CONTRIBUTING.md](https://github.com/Streams-Hq/stanza-core/blob/main/CONTRIBUTING.md)
+See [CONTRIBUTING.md](https://github.com/Stanza-Lab/stanza-core/blob/main/CONTRIBUTING.md)
 for the full guide.
 
 ## Short version
 
 1. Pick an issue from
-   [Streams-Hq/stanza-core/issues](https://github.com/Streams-Hq/stanza-core/issues).
+   [Stanza-Lab/stanza-core/issues](https://github.com/Stanza-Lab/stanza-core/issues).
 2. Create a branch and make a focused change.
 3. Run the checks.
 4. Open a pull request with a Conventional Commit title, scoped `contract` or
@@ -29,6 +29,6 @@ We use Stellar Wave, `good first issue`, `complexity: low`, `complexity: mid`,
 
 ## Security
 
-Read [SECURITY.md](https://github.com/Streams-Hq/stanza-core/blob/main/SECURITY.md)
+Read [SECURITY.md](https://github.com/Stanza-Lab/stanza-core/blob/main/SECURITY.md)
 before reporting a vulnerability. Use GitHub Security Advisories, not a public
 issue.

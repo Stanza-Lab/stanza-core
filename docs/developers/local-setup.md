@@ -22,7 +22,7 @@ stellar --version
 ## Clone and install
 
 ```bash
-git clone https://github.com/Streams-Hq/stanza-core.git
+git clone https://github.com/Stanza-Lab/stanza-core.git
 cd stanza-core
 rustup target add wasm32v1-none
 pnpm install
@@ -70,5 +70,7 @@ pnpm docs:build
 ## Running the app
 
 The web app, SDK, and indexer live in
-[stanza-app](https://github.com/Streams-Hq/stanza-app). Follow its README for
-local setup and environment variables.
+[stanza-app](https://github.com/Stanza-Lab/stanza-app). See
+[Application (stanza-app)](../application.md) for a quick start, environment
+variables, and scripts. The full app docs are at
+[stanza-lab.github.io/stanza-app](https://stanza-lab.github.io/stanza-app/).

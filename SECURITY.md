@@ -37,13 +37,13 @@ Out of scope:
 - A malicious SEP-41 token contract
 
 The application repository
-[stanza-app](https://github.com/Streams-Hq/stanza-app) has its own security
+[stanza-app](https://github.com/Stanza-Lab/stanza-app) has its own security
 policy for the SDK, indexer, and web app.
 
 ## Reporting a vulnerability
 
 Use GitHub Security Advisories:
-<https://github.com/Streams-Hq/stanza-core/security/advisories/new>.
+<https://github.com/Stanza-Lab/stanza-core/security/advisories/new>.
 
 Do not open a public issue for a vulnerability.
 

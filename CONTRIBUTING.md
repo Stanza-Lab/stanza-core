@@ -12,13 +12,13 @@ Stanza is in the Stellar Drips Wave program. Contributions are welcome.
 
 ## Pick an issue
 
-Look at [Streams-Hq/stanza-core/issues](https://github.com/Streams-Hq/stanza-core/issues).
+Look at [Stanza-Lab/stanza-core/issues](https://github.com/Stanza-Lab/stanza-core/issues).
 Issues carry Wave labels and a complexity label.
 
 ## Setup
 
 ```bash
-git clone https://github.com/Streams-Hq/stanza-core.git
+git clone https://github.com/Stanza-Lab/stanza-core.git
 cd stanza-core
 pnpm install
 rustup target add wasm32v1-none
@@ -70,5 +70,5 @@ Do not open a public issue for a vulnerability. Follow
 ## App contributions
 
 TypeScript, SDK, indexer, and web app work lives in
-[stanza-app](https://github.com/Streams-Hq/stanza-app). Open those pull
+[stanza-app](https://github.com/Stanza-Lab/stanza-app). Open those pull
 requests there.

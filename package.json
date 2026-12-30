@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Streams-Hq/stanza-core.git"
+    "url": "https://github.com/Stanza-Lab/stanza-core.git"
   },
-  "homepage": "https://streams-hq.github.io/stanza-core/",
+  "homepage": "https://stanza-lab.github.io/stanza-core/",
   "bugs": {
-    "url": "https://github.com/Streams-Hq/stanza-core/issues"
+    "url": "https://github.com/Stanza-Lab/stanza-core/issues"
   },
   "scripts": {
     "contract:build": "stellar contract build --manifest-path contracts/stanza/Cargo.toml",
