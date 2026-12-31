@@ -19,6 +19,14 @@ nav:
       - Contract reference: contract-reference.md
   - Application:
       - App overview: application.md
+      - App local setup: developers/app-local-setup.md
+      - Environment variables: developers/environment.md
+      - App deployment: developers/app-deployment.md
+      - SDK reference: developers/sdk.md
+      - Indexer API: developers/api.md
+  - User guides:
+      - For merchants: guides/merchant.md
+      - For subscribers: guides/subscriber.md
   - Developers:
       - Core local setup: developers/local-setup.md
       - Deployment: developers/deployment.md

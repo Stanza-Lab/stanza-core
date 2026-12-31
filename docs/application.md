@@ -108,6 +108,16 @@ platform before you build, and redeploy after a change.
 - **After a core redeploy**: copy the new contract id into
   `apps/web/.env.local`, `indexer/.env`, and the hosting environment variables.
 
+## Further reading
+
+- [App local setup](developers/app-local-setup.md)
+- [Environment variables](developers/environment.md)
+- [App deployment](developers/app-deployment.md)
+- [SDK reference](developers/sdk.md)
+- [Indexer API](developers/api.md)
+- [For merchants](guides/merchant.md)
+- [For subscribers](guides/subscriber.md)
+
 ## Contributing
 
 TypeScript, SDK, indexer, and web app work lives in

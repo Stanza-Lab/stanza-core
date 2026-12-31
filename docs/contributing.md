@@ -27,6 +27,20 @@ We use Stellar Wave, `good first issue`, `complexity: low`, `complexity: mid`,
 - Add tests for failure paths.
 - Update `docs/contract-reference.md` when the ABI changes.
 
+## Application (stanza-app)
+
+TypeScript, SDK, indexer, web app, and app-guide changes belong in
+[Stanza-Lab/stanza-app](https://github.com/Stanza-Lab/stanza-app).
+
+- Node.js 20+ and pnpm 10.30.1. No Rust toolchain is needed for app work.
+- Run the checks for what you touched:
+  `pnpm --filter @stanza/sdk test`,
+  `pnpm --filter @stanza/indexer build`,
+  `pnpm --filter @stanza/web build`.
+- Use `bigint` for token amounts, route contract calls through `@stanza/sdk`,
+  and keep Soroban RPC fallbacks for reads.
+- Update the matching page in this docs site when app behavior changes.
+
 ## Security
 
 Read [SECURITY.md](https://github.com/Stanza-Lab/stanza-core/blob/main/SECURITY.md)
